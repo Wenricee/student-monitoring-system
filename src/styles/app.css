@@ -1,0 +1,287 @@
+:root {
+  --bg-canvas: #faf8f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4efec;
+  --ink-primary: #1f1717;
+  --ink-secondary: #5c4b4b;
+  --border-subtle: #e5ddd8;
+  --brand-maroon: #800000;
+  --brand-maroon-dark: #660000;
+  --brand-gold: #d4a017;
+  --brand-tint: #f9ecec;
+  --status-present-fg: #14532d;
+  --status-present-bg: #dcfce7;
+  --status-absent-fg: #991b1b;
+  --status-absent-bg: #fee2e2;
+  --status-late-fg: #92400e;
+  --status-late-bg: #fef3c7;
+  --status-excused-fg: #1e40af;
+  --status-excused-bg: #dbeafe;
+  --bs-primary: #800000;
+  --bs-primary-rgb: 128, 0, 0;
+  --bs-link-color: #800000;
+  --bs-link-hover-color: #660000;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--brand-maroon);
+}
+
+a:hover {
+  color: var(--brand-maroon-dark);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--brand-maroon);
+  --bs-btn-border-color: var(--brand-maroon);
+  --bs-btn-hover-bg: var(--brand-maroon-dark);
+  --bs-btn-hover-border-color: var(--brand-maroon-dark);
+  --bs-btn-active-bg: #520000;
+  --bs-btn-active-border-color: #520000;
+  --bs-btn-disabled-bg: #a36666;
+  --bs-btn-disabled-border-color: #a36666;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--brand-maroon);
+  --bs-btn-border-color: var(--brand-maroon);
+  --bs-btn-hover-bg: var(--brand-maroon);
+  --bs-btn-hover-border-color: var(--brand-maroon);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: var(--brand-maroon-dark);
+  --bs-btn-active-border-color: var(--brand-maroon-dark);
+  --bs-btn-active-color: #ffffff;
+}
+
+.table-primary {
+  --bs-table-bg: var(--brand-tint);
+  --bs-table-striped-bg: #f4e2e2;
+  --bs-table-color: var(--ink-primary);
+}
+
+.form-check-input:checked {
+  background-color: var(--brand-maroon);
+  border-color: var(--brand-maroon);
+}
+
+.text-primary {
+  color: var(--brand-maroon) !important;
+}
+
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-maroon);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1050;
+  background: var(--brand-maroon);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+.app-navbar {
+  background-color: var(--brand-maroon);
+  border-bottom: 3px solid var(--brand-gold);
+}
+
+.app-brand-text {
+  white-space: normal;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  max-width: calc(100% - 88px);
+}
+
+@media (min-width: 992px) {
+  .app-brand-text {
+    max-width: none;
+    font-size: 1.05rem;
+  }
+}
+
+.app-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-touch {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.nav-active-pill {
+  background-color: rgba(255, 255, 255, 0.18);
+  border-radius: 0.375rem;
+  font-weight: 600;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.status-present {
+  color: var(--status-present-fg);
+  background-color: var(--status-present-bg);
+  border-color: #86efac;
+}
+
+.status-absent {
+  color: var(--status-absent-fg);
+  background-color: var(--status-absent-bg);
+  border-color: #fca5a5;
+}
+
+.status-late {
+  color: var(--status-late-fg);
+  background-color: var(--status-late-bg);
+  border-color: #fcd34d;
+}
+
+.status-excused {
+  color: var(--status-excused-fg);
+  background-color: var(--status-excused-bg);
+  border-color: #93c5fd;
+}
+
+.status-neutral {
+  color: var(--ink-primary);
+  background-color: var(--bg-subtle);
+  border-color: var(--border-subtle);
+}
+
+.attendance-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.attendance-choice-btn {
+  min-height: 44px;
+  min-width: 84px;
+  font-weight: 600;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.75rem;
+}
+
+.attendance-choice-btn[aria-pressed="true"].choice-present {
+  background-color: var(--status-present-bg);
+  color: var(--status-present-fg);
+  border-color: var(--status-present-fg);
+}
+
+.attendance-choice-btn[aria-pressed="true"].choice-absent {
+  background-color: var(--status-absent-bg);
+  color: var(--status-absent-fg);
+  border-color: var(--status-absent-fg);
+}
+
+.attendance-choice-btn[aria-pressed="true"].choice-late {
+  background-color: var(--status-late-bg);
+  color: var(--status-late-fg);
+  border-color: var(--status-late-fg);
+}
+
+.attendance-choice-btn[aria-pressed="true"].choice-excused {
+  background-color: var(--status-excused-bg);
+  color: var(--status-excused-fg);
+  border-color: var(--status-excused-fg);
+}
+
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(24, 34, 48, 0.55);
+  z-index: 1040;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-panel-custom {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  box-shadow: 0 12px 32px rgba(24, 34, 48, 0.22);
+  max-width: 560px;
+  width: 100%;
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+
+@media (max-width: 767.98px) {
+  .desktop-table-wrap {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .mobile-card-list {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.auth-slide-viewport { overflow: hidden; width: 100%; }
+.auth-slide-track { display: flex; width: 200%; transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1); }
+.auth-slide-track.is-signup { transform: translateX(-50%); }
+.auth-slide-pane { width: 50%; flex-shrink: 0; }

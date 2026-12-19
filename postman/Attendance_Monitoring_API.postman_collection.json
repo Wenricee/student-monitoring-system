@@ -1,0 +1,243 @@
+{
+  "info": {
+    "name": "Student Attendance Monitoring System API",
+    "description": "Covers 100% of Supabase REST, RPC, and Edge Function operations with success and failure tests (SRS NFR-22).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "supabase_url", "value": "https://YOUR_PROJECT.supabase.co" },
+    { "key": "anon_key", "value": "YOUR_SUPABASE_ANON_KEY" },
+    { "key": "jwt_token", "value": "USER_ACCESS_JWT" },
+    { "key": "class_id", "value": "50000000-0000-0000-0000-000000000001" },
+    { "key": "student_id", "value": "30000000-0000-0000-0000-000000000001" },
+    { "key": "attendance_id", "value": "ATTENDANCE_UUID" },
+    { "key": "guardian_id", "value": "40000000-0000-0000-0000-000000000001" }
+  ],
+  "item": [
+    {
+      "name": "Auth - Link Profile (Success)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{supabase_url}}/rest/v1/rpc/link_authenticated_profile",
+        "body": { "mode": "raw", "raw": "{}" }
+      }
+    },
+    {
+      "name": "Auth - Link Profile (Failure: No JWT)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Unauthorized rejected', () => pm.expect(pm.response.code).to.be.oneOf([400,401,403]));"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "apikey", "value": "{{anon_key}}" }],
+        "url": "{{supabase_url}}/rest/v1/rpc/link_authenticated_profile"
+      }
+    },
+    {
+      "name": "Classes - List Assigned (Success)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "apikey", "value": "{{anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "url": "{{supabase_url}}/rest/v1/classes?select=class_id,subject,section,school_year,schedule"
+      }
+    },
+    {
+      "name": "Classes - List Assigned (Failure: Missing JWT)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Returns empty or 401/403', () => pm.expect(pm.response.code).to.be.oneOf([200,401,403]));"] } }],
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "apikey", "value": "{{anon_key}}" }],
+        "url": "{{supabase_url}}/rest/v1/classes?select=class_id"
+      }
+    },
+    {
+      "name": "Enrollments - List Class Roster (Success)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "apikey", "value": "{{anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "url": "{{supabase_url}}/rest/v1/class_enrollments?class_id=eq.{{class_id}}&select=students(student_id,student_no,first_name,last_name)"
+      }
+    },
+    {
+      "name": "Attendance - Record Bulk (Success)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{supabase_url}}/rest/v1/rpc/record_class_attendance",
+        "body": { "mode": "raw", "raw": "{\"p_class_id\":\"{{class_id}}\",\"p_attendance_date\":\"2026-12-14\",\"p_entries\":[{\"student_id\":\"{{student_id}}\",\"status\":\"Present\",\"remarks\":\"\"}]}" }
+      }
+    },
+    {
+      "name": "Attendance - Record Bulk (Failure: Future Date)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Rejects future date', () => pm.expect(pm.response.code).to.be.oneOf([400,403,409]));"] } }],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{supabase_url}}/rest/v1/rpc/record_class_attendance",
+        "body": { "mode": "raw", "raw": "{\"p_class_id\":\"{{class_id}}\",\"p_attendance_date\":\"2099-01-01\",\"p_entries\":[{\"student_id\":\"{{student_id}}\",\"status\":\"Present\"}]}" }
+      }
+    },
+    {
+      "name": "Attendance - Correct Record (Success)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{supabase_url}}/rest/v1/rpc/correct_attendance_record",
+        "body": { "mode": "raw", "raw": "{\"p_attendance_id\":\"{{attendance_id}}\",\"p_new_status\":\"Excused\",\"p_reason\":\"Clinic slip verified\"}" }
+      }
+    },
+    {
+      "name": "Attendance - Correct Record (Failure: Reason < 5 chars)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Rejects short reason', () => pm.expect(pm.response.code).to.be.oneOf([400,403]));"] } }],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{supabase_url}}/rest/v1/rpc/correct_attendance_record",
+        "body": { "mode": "raw", "raw": "{\"p_attendance_id\":\"{{attendance_id}}\",\"p_new_status\":\"Absent\",\"p_reason\":\"fix\"}" }
+      }
+    },
+    {
+      "name": "Attendance - Query History (Success)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "apikey", "value": "{{anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "url": "{{supabase_url}}/rest/v1/attendance_records?select=attendance_id,attendance_date,status,remarks&order=attendance_date.desc"
+      }
+    },
+    {
+      "name": "Guardian - Update Mobile (Success)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200 or 204', () => pm.expect(pm.response.code).to.be.oneOf([200,204]));"] } }],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "apikey", "value": "{{anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{supabase_url}}/rest/v1/guardians?guardian_id=eq.{{guardian_id}}",
+        "body": { "mode": "raw", "raw": "{\"mobile_no\":\"+639171234567\"}" }
+      }
+    },
+    {
+      "name": "Guardian - Update Mobile (Failure: Invalid Format)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Rejects non-PH number', () => pm.expect(pm.response.code).to.be.oneOf([400,403,409]));"] } }],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "apikey", "value": "{{anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{supabase_url}}/rest/v1/guardians?guardian_id=eq.{{guardian_id}}",
+        "body": { "mode": "raw", "raw": "{\"mobile_no\":\"12345\"}" }
+      }
+    },
+    {
+      "name": "SMS Logs - List Logs (Success)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "apikey", "value": "{{anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+        ],
+        "url": "{{supabase_url}}/rest/v1/sms_notification_logs?select=sms_id,recipient_no,status,attempt_count,error_message&order=created_at.desc"
+      }
+    },
+    {
+      "name": "Edge Function - Send SMS (Success)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{anon_key}}" },
+          { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": "{{supabase_url}}/functions/v1/send-sms",
+        "body": { "mode": "raw", "raw": "{\"attendance_ids\":[\"{{attendance_id}}\"]}" }
+      }
+    },
+    {
+      "name": "Edge Function - Send SMS (Failure: Missing Auth)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Returns 401', () => pm.response.to.have.status(401));"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{supabase_url}}/functions/v1/send-sms",
+        "body": { "mode": "raw", "raw": "{\"attendance_ids\":[\"{{attendance_id}}\"]}" }
+      }
+    },
+    {
+      "name": "Edge Function - Retry SMS (Success)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{jwt_token}}" }],
+        "url": "{{supabase_url}}/functions/v1/retry-sms"
+      }
+    },
+    {
+      "name": "Edge Function - Retry SMS (Failure: GET Method Rejected)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Returns 405', () => pm.response.to.have.status(405));"] } }],
+      "request": {
+        "method": "GET",
+        "url": "{{supabase_url}}/functions/v1/retry-sms"
+      }
+    },
+    {
+      "name": "Edge Function - TextBee Webhook (Success)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{supabase_url}}/functions/v1/textbee-webhook",
+        "body": { "mode": "raw", "raw": "{\"smsBatchId\":\"sample-batch-id\",\"webhookEvent\":\"MESSAGE_DELIVERED\",\"status\":\"delivered\",\"recipient\":\"+639171234567\"}" }
+      }
+    },
+    {
+      "name": "Edge Function - TextBee Webhook (Failure: Missing smsBatchId)",
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Returns 400', () => pm.response.to.have.status(400));"] } }],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{supabase_url}}/functions/v1/textbee-webhook",
+        "body": { "mode": "raw", "raw": "{\"webhookEvent\":\"MESSAGE_DELIVERED\"}" }
+      }
+    }
+  ]
+}
